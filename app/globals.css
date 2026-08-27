@@ -1,0 +1,234 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ─────────────────────────────────────────────────────────────
+   Stripe-Inspired Design System — based on design.md
+   Font substitute: Inter 300 (open-source Sohne analogue)
+   Primary: #533afd · Ink: #0d253d · Canvas: #ffffff
+───────────────────────────────────────────────────────────── */
+
+@custom-variant dark (&:is(.dark *));
+
+/* Inter is loaded via next/font/google in layout.tsx — no @import url() needed here */
+
+@theme inline {
+  --color-background:              var(--background);
+  --color-foreground:              var(--foreground);
+  --font-sans:                     var(--font-inter);
+  --font-mono:                     var(--font-geist-mono);
+
+  /* Design system colour aliases */
+  --color-primary:                 var(--stripe-primary);
+  --color-primary-deep:            var(--stripe-primary-deep);
+  --color-primary-press:           var(--stripe-primary-press);
+  --color-primary-soft:            var(--stripe-primary-soft);
+  --color-primary-subdued:         var(--stripe-primary-subdued);
+  --color-brand-dark:              var(--stripe-brand-dark);
+  --color-ink:                     var(--stripe-ink);
+  --color-ink-secondary:           var(--stripe-ink-secondary);
+  --color-ink-mute:                var(--stripe-ink-mute);
+  --color-canvas:                  var(--stripe-canvas);
+  --color-canvas-soft:             var(--stripe-canvas-soft);
+  --color-canvas-cream:            var(--stripe-canvas-cream);
+  --color-hairline:                var(--stripe-hairline);
+  --color-hairline-input:          var(--stripe-hairline-input);
+  --color-ruby:                    var(--stripe-ruby);
+  --color-magenta:                 var(--stripe-magenta);
+  --color-lemon:                   var(--stripe-lemon);
+
+  /* Radius scale */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-pill: 9999px;
+}
+
+:root {
+  /* ── Stripe brand tokens ── */
+  --stripe-primary:        #533afd;
+  --stripe-primary-deep:   #4434d4;
+  --stripe-primary-press:  #2e2b8c;
+  --stripe-primary-soft:   #665efd;
+  --stripe-primary-subdued:#b9b9f9;
+  --stripe-brand-dark:     #1c1e54;
+  --stripe-ink:            #0d253d;
+  --stripe-ink-secondary:  #273951;
+  --stripe-ink-mute:       #64748d;
+  --stripe-ink-mute-2:     #61718a;
+  --stripe-canvas:         #ffffff;
+  --stripe-canvas-soft:    #f6f9fc;
+  --stripe-canvas-cream:   #f5e9d4;
+  --stripe-hairline:       #e3e8ee;
+  --stripe-hairline-input: #a8c3de;
+  --stripe-ruby:           #ea2261;
+  --stripe-magenta:        #f96bee;
+  --stripe-lemon:          #9b6829;
+  --stripe-shadow-blue:    #003770;
+
+  /* ── CSS variable aliases (used by Tailwind v4 @theme inline) ── */
+  --background:   #ffffff;
+  --foreground:   #0d253d;
+
+  /* shadcn compat tokens */
+  --card:                  #ffffff;
+  --card-foreground:       #0d253d;
+  --popover:               #ffffff;
+  --popover-foreground:    #0d253d;
+  --primary:               #533afd;
+  --primary-foreground:    #ffffff;
+  --secondary:             #f6f9fc;
+  --secondary-foreground:  #0d253d;
+  --muted:                 #f6f9fc;
+  --muted-foreground:      #64748d;
+  --accent:                #f6f9fc;
+  --accent-foreground:     #0d253d;
+  --destructive:           #ea2261;
+  --border:                #e3e8ee;
+  --input:                 #a8c3de;
+  --ring:                  #533afd;
+  --radius:                6px;
+}
+
+/* ── Base layer ── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    /* Use raw values — @apply of CSS-var-based utilities is unreliable in TW v4 */
+    border-color: #e3e8ee; /* --stripe-hairline */
+    outline-color: rgb(83 58 253 / 0.5); /* --stripe-primary at 50% */
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Sohne substitute — Inter 300 with ss01 stylistic set */
+    font-family: 'Inter', 'SF Pro Display', system-ui, -apple-system, sans-serif;
+    font-weight: 300;
+    font-feature-settings: "ss01"; /* globally on, per Stripe spec */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--stripe-canvas);
+    color: var(--stripe-ink);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+}
+
+/* ── Stripe gradient mesh backdrop ──────────────────────────
+   Approximation: layered radial gradients producing the organic
+   blob shapes from the reference page.
+   Applied via .stripe-mesh-bg utility class.
+──────────────────────────────────────────────────────────── */
+@layer utilities {
+
+  /* Tabular figures — design.md body-tabular token */
+  .tnum {
+    font-feature-settings: "tnum";
+    letter-spacing: -0.42px;
+  }
+
+  .stripe-mesh-bg {
+    position: relative;
+    background-color: var(--stripe-canvas);
+    isolation: isolate;
+  }
+
+  .stripe-mesh-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      /* Ruby-pink blob — top-right */
+      radial-gradient(ellipse 55% 45% at 90% 10%, #ea226140 0%, transparent 65%),
+      /* Magenta wash — upper-left */
+      radial-gradient(ellipse 50% 50% at 5% 0%, #f96bee30 0%, transparent 55%),
+      /* Indigo anchor — centre-top */
+      radial-gradient(ellipse 70% 55% at 50% -5%, #533afd25 0%, transparent 60%),
+      /* Lavender → indigo midband */
+      radial-gradient(ellipse 80% 40% at 30% 20%, #b9b9f920 0%, transparent 70%),
+      /* Sherbet orange / lemon — left */
+      radial-gradient(ellipse 45% 35% at -5% 35%, #9b682920 0%, transparent 55%),
+      /* Cream warm fill — top */
+      radial-gradient(ellipse 90% 50% at 50% 0%, #f5e9d4cc 0%, transparent 70%);
+  }
+
+  /* Type utilities matching design.md tokens */
+  .type-display-xxl {
+    font-size: 56px;
+    font-weight: 300;
+    line-height: 1.03;
+    letter-spacing: -1.4px;
+    font-feature-settings: "ss01";
+  }
+  .type-display-xl {
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.96px;
+    font-feature-settings: "ss01";
+  }
+  .type-display-lg {
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.64px;
+    font-feature-settings: "ss01";
+  }
+  .type-display-md {
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.26px;
+    font-feature-settings: "ss01";
+  }
+  .type-heading-lg {
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.22px;
+    font-feature-settings: "ss01";
+  }
+  .type-body-lg {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.4;
+    font-feature-settings: "ss01";
+  }
+  .type-body-md {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.4;
+    font-feature-settings: "ss01";
+  }
+  .type-caption {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: -0.39px;
+    font-feature-settings: "tnum";
+  }
+  .type-micro-cap {
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.1px;
+    text-transform: uppercase;
+    font-feature-settings: "ss01";
+  }
+
+  /* Shadow scale matching design.md elevation levels */
+  .shadow-stripe-1 {
+    box-shadow: rgba(0, 55, 112, 0.08) 0 1px 3px;
+  }
+  .shadow-stripe-2 {
+    box-shadow: rgba(0, 55, 112, 0.08) 0 8px 24px,
+                rgba(0, 55, 112, 0.04) 0 2px 6px;
+  }
+}
