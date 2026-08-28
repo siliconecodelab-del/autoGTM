@@ -37,6 +37,9 @@ const buttonVariants = cva(
         // On-dark surface (dashboard chrome / dark band)
         dark:
           "bg-[#1c1e54] text-white hover:bg-[#273951] active:bg-[#0d253d]",
+        // Outline — white bg, indigo text+border (alias of secondary intent)
+        outline:
+          "bg-white text-[#533afd] border border-[#533afd] hover:bg-[#b9b9f9]/20 active:bg-[#b9b9f9]/40",
         // Ghost / nav usage
         ghost:
           "text-[#533afd] hover:bg-[#b9b9f9]/20",
