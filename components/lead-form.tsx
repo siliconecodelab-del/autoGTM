@@ -17,18 +17,29 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { formSchema } from '@/lib/types';
 import { toast } from 'sonner';
+import { useSearchParams } from 'next/navigation';
+import { useEffect } from 'react';
 
 export function LeadForm() {
+  const searchParams = useSearchParams();
+  const domainParam = searchParams.get('domain') || '';
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       email: '',
       name: '',
       phone: '',
-      company: '',
+      company: domainParam,
       message: ''
     }
   });
+
+  useEffect(() => {
+    if (domainParam) {
+      form.setValue('company', domainParam);
+    }
+  }, [domainParam, form]);
 
   async function onSubmit(data: z.infer<typeof formSchema>) {
     const response = await fetch('/api/submit', {

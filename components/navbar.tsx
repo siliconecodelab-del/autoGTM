@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Gift, Menu, X } from 'lucide-react';
+import { Zap, Menu, X, Calendar } from 'lucide-react';
 import { useState } from 'react';
 
 /**
@@ -12,7 +12,7 @@ import { useState } from 'react';
  */
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Get the Offer', href: '/form' },
+  { label: 'Services', href: '/form' },
 ];
 
 export function Navbar() {
@@ -43,7 +43,7 @@ export function Navbar() {
             className="flex items-center justify-center w-7 h-7 rounded-[9999px]"
             style={{ backgroundColor: '#533afd' }}
           >
-            <Gift className="w-3.5 h-3.5 text-white" />
+            <Zap className="w-3.5 h-3.5 text-white" />
           </span>
           <span
             style={{
@@ -54,7 +54,7 @@ export function Navbar() {
               letterSpacing: '-0.2px',
             }}
           >
-            Lead<span style={{ color: '#533afd' }}>Agent</span>
+            auto<span style={{ color: '#533afd' }}>GTM</span>
           </span>
         </Link>
 
@@ -96,7 +96,7 @@ export function Navbar() {
             }}
             className="hover:underline underline-offset-4"
           >
-            Sign in
+            Contact
           </Link>
 
           {/* button-primary-pill — ONE per nav band */}
@@ -118,8 +118,8 @@ export function Navbar() {
             onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#4434d4')}
             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#533afd')}
           >
-            <Gift className="w-4 h-4" />
-            Claim Free Gift
+            <Calendar className="w-4 h-4" />
+            Book a call
           </Link>
         </div>
 
@@ -183,8 +183,8 @@ export function Navbar() {
               textDecoration: 'none',
             }}
           >
-            <Gift className="w-4 h-4" />
-            Claim Free Gift
+            <Calendar className="w-4 h-4" />
+            Book a call
           </Link>
         </div>
       )}

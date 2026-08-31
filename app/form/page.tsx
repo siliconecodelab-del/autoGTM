@@ -2,10 +2,11 @@ import { LeadForm } from '@/components/lead-form';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 
 export const metadata: Metadata = {
-  title: 'Claim Your Free Gift | Lead Agent',
-  description: 'Fill out the form below to claim your free resource or low-ticket offer.',
+  title: 'Get Started | autoGTM',
+  description: 'Fill out the form below to get started with finding customers on autopilot.',
 };
 
 export default function FormPage() {
@@ -49,7 +50,7 @@ export default function FormPage() {
           }}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#533afd] inline-block" />
-          Spots filling fast
+          autoGTM Onboarding
         </div>
 
         <h1
@@ -63,7 +64,7 @@ export default function FormPage() {
             fontFeatureSettings: '"ss01"',
           }}
         >
-          Claim Your Free Gift
+          Get Started with autoGTM
         </h1>
         <p
           style={{
@@ -74,7 +75,7 @@ export default function FormPage() {
             fontFeatureSettings: '"ss01"',
           }}
         >
-          Fill out the form below and we&apos;ll send your resource straight to your inbox.
+          Fill out the form below to get started. Our team of GTM specialists will build you a custom autopilot roadmap.
         </p>
       </div>
 
@@ -89,7 +90,9 @@ export default function FormPage() {
             padding: '32px',
           }}
         >
-          <LeadForm />
+          <Suspense fallback={<div className="text-center py-8 text-[#64748d]">Loading onboarding form...</div>}>
+            <LeadForm />
+          </Suspense>
         </div>
 
         {/* Trust line */}
@@ -103,7 +106,7 @@ export default function FormPage() {
             fontFeatureSettings: '"tnum"',
           }}
         >
-          🔒 Secure form &nbsp;·&nbsp; No credit card required &nbsp;·&nbsp; Free version available
+          🔒 Secure form &nbsp;·&nbsp; Response within 48 hours &nbsp;·&nbsp; Custom GTM audit
         </p>
       </div>
     </main>

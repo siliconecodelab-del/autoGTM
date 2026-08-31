@@ -16,9 +16,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Lead Agent — Free & Low-Ticket Offers',
+  title: 'autoGTM — Go to Market, Built to Scale, AI Native',
   description:
-    'Claim your exclusive free resource or grab a low-ticket offer for just $5–$9. No hidden fees.',
+    'We design, build and operate composable GTM and CRM systems for B2B startups, scale-ups and funds. Best-in-class tools like Attio, Clay and lemlist, assembled into one stack and structured for AI agents.',
 };
 
 export default function RootLayout({
